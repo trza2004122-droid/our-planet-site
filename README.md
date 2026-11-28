@@ -159,7 +159,21 @@ The project lives in the `our-planet-site` folder, so tell your host that it is 
 2. **Base directory:** `our-planet-site`. Build command `npm run build`, publish directory `dist` (both read from `netlify.toml`).
 3. Add the same environment variables under **Site configuration → Environment variables**, then deploy.
 
-### Redeploy from this computer (no Git needed)
+### GitHub Pages (automatic)
+
+The code lives in the public repository `trza2004122-droid/our-planet-site`. Every push to `main` runs `.github/workflows/pages.yml`, which builds the site under `/our-planet-site/` and publishes it to **https://trza2004122-droid.github.io/our-planet-site/** in about two minutes. The Supabase URL and publishable key come from the repository's **Settings → Secrets and variables → Actions → Variables** (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`).
+
+To publish a change from this computer:
+
+```powershell
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Then watch progress under the repository's **Actions** tab.
+
+### Redeploy to Vercel from this computer
 
 This folder is already linked to the Vercel project `our-planet-barbershop` (live at https://our-planet-barbershop.vercel.app) with the Supabase variables set. After editing, run this in the `our-planet-site` folder:
 
