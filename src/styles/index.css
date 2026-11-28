@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* ------------------------------------------------------------------
+ *  DESIGN TOKENS
+ *  Gold = anything you can book or buy (prices, CTAs, active state).
+ *  Silver = brand and structure (wordmark, rules, outlines).
+ * ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #000000;
+  --color-char: #151517;
+  --color-char-2: #1e1e21;
+  --color-line: #2b2b2f;
+  --color-bone: #eeebe5;
+  --color-ash: #9b978f;
+  --color-gold: #c8a15a;
+  --color-gold-hi: #ecd8a0;
+  --color-gold-lo: #8a6a2e;
+  --color-silver: #c9c9ce;
+  --color-silver-lo: #6f6f75;
+  --color-danger: #f08b7a;
+  --color-ok: #9fd3a8;
+
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: #3a3a3f #000;
+    scrollbar-width: thin;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: "wdth" 100;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: #000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-hi);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+ *  TYPE
+ * ------------------------------------------------------------------ */
+@utility display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 80;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.02;
+}
+
+@utility wide {
+  font-variation-settings: "wdth" 118;
+  letter-spacing: 0.01em;
+}
+
+@utility text-gold-metal {
+  background-image: linear-gradient(100deg, #8a6a2e 0%, #ecd8a0 38%, #c8a15a 58%, #f3e3b5 74%, #8a6a2e 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-silver-metal {
+  background-image: linear-gradient(100deg, #6f6f75 0%, #f1f1f3 40%, #a9a9af 62%, #e9e9ec 78%, #6f6f75 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4.2vw, 4rem);
+}
+
+/* ------------------------------------------------------------------
+ *  THE MIRROR — the backlit oval mirror from the shop floor, used as
+ *  the hero frame and as the image mask throughout the site.
+ * ------------------------------------------------------------------ */
+@property --rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.mirror-halo {
+  position: absolute;
+  inset: -9% -22%;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(236, 216, 160, 0.26), rgba(200, 161, 90, 0.09) 55%, transparent 75%);
+  filter: blur(28px);
+  animation: halo-breathe 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mirror-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--rim-angle),
+    rgba(236, 216, 160, 0.25),
+    rgba(255, 246, 220, 0.95) 10%,
+    rgba(236, 216, 160, 0.3) 22%,
+    rgba(201, 201, 206, 0.55) 50%,
+    rgba(236, 216, 160, 0.25) 72%,
+    rgba(255, 246, 220, 0.9) 86%,
+    rgba(236, 216, 160, 0.25)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rim-spin 16s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mirror-glow {
+  box-shadow:
+    0 0 0 1px rgba(236, 216, 160, 0.32),
+    0 0 26px 3px rgba(255, 236, 190, 0.3),
+    0 0 90px 18px rgba(236, 216, 160, 0.16),
+    0 0 220px 60px rgba(200, 161, 90, 0.12);
+}
+
+@keyframes rim-spin {
+  to {
+    --rim-angle: 360deg;
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sheen {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@utility animate-scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-curtain) infinite;
+}
+
+@utility animate-sheen {
+  animation: sheen 1.6s ease-in-out infinite;
+}
+
+/* Film grain — gives the black a photographic, cinematic texture */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Wordmark rendered as a mask so it can carry a moving metallic sheen */
+.wordmark-sheen {
+  -webkit-mask: url("/brand/wordmark.png") center / contain no-repeat;
+  mask: url("/brand/wordmark.png") center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 248, 228, 0.85) 48%, transparent 66%) 0 0 / 250% 100%;
+}
+
+/* ------------------------------------------------------------------
+ *  CUSTOM CURSOR (fine pointers only, toggled from JS)
+ * ------------------------------------------------------------------ */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select,
+html.has-cursor [contenteditable] {
+  cursor: auto !important;
+}
+
+/* ------------------------------------------------------------------
+ *  MISC
+ * ------------------------------------------------------------------ */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(201, 201, 206, 0.35) 20%, rgba(201, 201, 206, 0.35) 80%, transparent);
+  height: 1px;
+}
+
+.dotted-leader {
+  background-image: radial-gradient(circle, rgba(201, 201, 206, 0.35) 1px, transparent 1.4px);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
