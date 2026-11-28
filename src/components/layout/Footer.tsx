@@ -3,6 +3,7 @@ import { InstagramIcon, FacebookIcon, WhatsAppIcon } from "@/components/ui/Brand
 import { site, whatsappLink, directionsLink } from "@/config/site";
 import { navItems } from "@/config/nav";
 import { formatHours } from "@/lib/time";
+import { wordmarkSrc } from "@/lib/asset";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 // Saturday-first week, as in Egypt
@@ -87,7 +88,7 @@ export function Footer() {
 
       {/* Oversized wordmark, cropped by the bottom edge */}
       <div aria-hidden="true" className="relative mt-20 flex justify-center sm:mt-28">
-        <img src="/brand/wordmark.png" alt="" width={652} height={434} loading="lazy" className="w-[92vw] max-w-[1500px] translate-y-[14%] opacity-[0.16]" />
+        <img src={wordmarkSrc} alt="" width={652} height={434} loading="lazy" className="w-[92vw] max-w-[1500px] translate-y-[14%] opacity-[0.16]" />
       </div>
 
       <div className="container-x relative flex flex-col gap-2 border-t border-silver/10 py-6 text-[0.82rem] text-ash sm:flex-row sm:justify-between">

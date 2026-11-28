@@ -81,6 +81,8 @@ export default defineConfig(({ mode, command }) => {
     );
   }
   return {
+    // "/" for Vercel/Netlify; the GitHub Pages workflow sets BASE_PATH=/<repo-name>/
+    base: process.env.BASE_PATH || env.BASE_PATH || "/",
     plugins: [react(), tailwindcss(), seo(siteUrl)],
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },

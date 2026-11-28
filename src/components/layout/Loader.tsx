@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useAppState } from "@/context/AppState";
 import { usePrefersReducedMotion } from "@/hooks/useMedia";
+import { wordmarkSrc } from "@/lib/asset";
 
 const KEY = "op-intro-seen";
 
@@ -80,7 +81,7 @@ export function Loader() {
               transition={{ duration: 1.5, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
               className="relative aspect-[652/434]"
             >
-              <img src="/brand/wordmark.png" alt="" className="h-full w-full object-contain" />
+              <img src={wordmarkSrc} alt="" className="h-full w-full object-contain" />
               {!reduced && (
                 <motion.span
                   aria-hidden="true"

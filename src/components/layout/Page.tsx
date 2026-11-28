@@ -4,6 +4,7 @@ import { ScrollTrigger } from "@/lib/gsap";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { usePrefersReducedMotion } from "@/hooks/useMedia";
 import { Footer } from "./Footer";
+import { wordmarkSrc } from "@/lib/asset";
 
 const ease = [0.76, 0, 0.24, 1] as const;
 
@@ -66,7 +67,7 @@ export function Page({ title, description, path, children }: Props) {
             exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
             transition={{ duration: 0.85, ease, delay: 0.1 }}
           >
-            <img src="/brand/wordmark.png" alt="" className="w-[min(40vw,220px)] opacity-80" />
+            <img src={wordmarkSrc} alt="" className="w-[min(40vw,220px)] opacity-80" />
             <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,#ecd8a0,transparent)]" />
           </motion.div>
         </>

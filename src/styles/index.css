@@ -248,8 +248,9 @@
 
 /* Wordmark rendered as a mask so it can carry a moving metallic sheen */
 .wordmark-sheen {
-  -webkit-mask: url("/brand/wordmark.png") center / contain no-repeat;
-  mask: url("/brand/wordmark.png") center / contain no-repeat;
+  /* --wordmark-url is set in main.tsx so it follows the site's base path */
+  -webkit-mask: var(--wordmark-url) center / contain no-repeat;
+  mask: var(--wordmark-url) center / contain no-repeat;
   background: linear-gradient(105deg, transparent 30%, rgba(255, 248, 228, 0.85) 48%, transparent 66%) 0 0 / 250% 100%;
 }
 

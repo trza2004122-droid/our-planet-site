@@ -17,7 +17,7 @@ export function usePageMeta(title: string, description: string, path: string) {
     setMeta('meta[property="og:description"]', "content", description);
     setMeta('meta[name="twitter:title"]', "content", full);
     setMeta('meta[name="twitter:description"]', "content", description);
-    const origin = SITE_URL || window.location.origin;
+    const origin = SITE_URL || window.location.origin + import.meta.env.BASE_URL.replace(/\/+$/, "");
     setMeta('link[rel="canonical"]', "href", `${origin}${path}`);
     setMeta('meta[property="og:url"]', "content", `${origin}${path}`);
   }, [title, description, path]);
